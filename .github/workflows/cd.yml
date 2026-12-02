@@ -60,7 +60,7 @@ jobs:
           path: playwright-report/
 
   deploy-production:
-    needs: deploy-staging
+    needs: e2e-staging
     runs-on: ubuntu-latest
     environment: production
     env:
