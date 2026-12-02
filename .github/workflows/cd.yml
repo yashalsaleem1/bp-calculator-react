@@ -38,6 +38,27 @@ jobs:
       - name: Deploy to staging (green)
         run: npx --yes netlify-cli@17 deploy --dir=dist --alias=staging
 
+  e2e-staging:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: E2E tests against staging
+        run: npx playwright test --project=chromium
+        env:
+          BASE_URL: https://staging--bp-cal.netlify.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-staging
+          path: playwright-report/
+
   deploy-production:
     needs: deploy-staging
     runs-on: ubuntu-latest
