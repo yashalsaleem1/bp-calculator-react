@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./App.css";
+import { initTelemetry, trackEvent } from "./services/telemetry";
 import { calculateCategory } from "./services/bloodPressureService";
 import { validateBloodPressure } from "./services/validationService";
 import { getRiskLevel } from "./services/riskService";
@@ -20,10 +21,15 @@ function App() {
     localStorage.setItem("bpHistory", JSON.stringify(history));
   }, [history]);
 
+  useEffect(() => {
+    initTelemetry();
+  }, []);
+
   const handleSubmit = () => {
     const validationError = validateBloodPressure(systolic, diastolic);
 
     if (validationError) {
+      trackEvent("ValidationError", { message: validationError });
       setError(validationError);
       setResult("");
       return;
@@ -33,6 +39,7 @@ function App() {
 
     const category = calculateCategory(systolic, diastolic);
     const riskLevel = getRiskLevel(category);
+    trackEvent("BloodPressureCalculated", { category, risk: riskLevel });
 
     setResult(category);
     setRisk(riskLevel);
