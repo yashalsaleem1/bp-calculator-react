@@ -10,9 +10,9 @@ export function calculateCategory(systolic, diastolic) {
     return "Pre-High Blood Pressure";
   }
 
-  if (sys >= 90 && dia >= 60) {
-    return "Ideal Blood Pressure";
+  if (sys < 90 && dia < 60) {
+    return "Low Blood Pressure";
   }
 
-  return "Low Blood Pressure";
+  return "Ideal Blood Pressure";
 }
