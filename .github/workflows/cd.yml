@@ -58,9 +58,22 @@ jobs:
         with:
           name: playwright-report-staging
           path: playwright-report/
+  lighthouse-staging:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lighthouse performance test on staging
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://staging--bp-cal.netlify.app
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
 
   deploy-production:
-    needs: e2e-staging
+    needs: [e2e-staging, lighthouse-staging]
     runs-on: ubuntu-latest
     environment: production
     env:
