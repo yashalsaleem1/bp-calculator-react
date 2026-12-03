@@ -1,15 +1,7 @@
-export function getRiskLevel(category) {
-  if (category === "High Blood Pressure") {
-    return "High Risk";
-  }
+const RISK = {
+  "High Blood Pressure": "High Risk",
+  "Pre-High Blood Pressure": "Elevated Risk",
+  "Ideal Blood Pressure": "Healthy",
+};
 
-  if (category === "Pre-High Blood Pressure") {
-    return "Elevated Risk";
-  }
-
-  if (category === "Ideal Blood Pressure") {
-    return "Healthy";
-  }
-
-  return "Low Risk";
-}
+export const getRiskLevel = (category) => RISK[category] ?? "Low Risk";
