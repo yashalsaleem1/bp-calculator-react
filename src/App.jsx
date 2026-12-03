@@ -10,11 +10,9 @@ function App() {
   const [diastolic, setDiastolic] = useState("60");
   const [result, setResult] = useState("");
   const [risk, setRisk] = useState("");
-  const [history, setHistory] = useState(() => {
-    const savedHistory = localStorage.getItem("bpHistory");
-
-    return savedHistory ? JSON.parse(savedHistory) : [];
-  });
+  const [history, setHistory] = useState(() =>
+    JSON.parse(localStorage.getItem("bpHistory") || "[]"),
+  );
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -43,17 +41,8 @@ function App() {
 
     setResult(category);
     setRisk(riskLevel);
-
-    setHistory((prevHistory) =>
-      [
-        {
-          systolic,
-          diastolic,
-          category,
-          risk: riskLevel,
-        },
-        ...prevHistory,
-      ].slice(0, 5),
+    setHistory((prev) =>
+      [{ systolic, diastolic, category, risk: riskLevel }, ...prev].slice(0, 5),
     );
   };
 
@@ -96,10 +85,9 @@ function App() {
       <h2>Recent Readings</h2>
 
       <ul>
-        {history.map((reading, index) => (
-          <li key={index}>
-            {reading.systolic}/{reading.diastolic} - {reading.category} -{" "}
-            {reading.risk}
+        {history.map((r, i) => (
+          <li key={i}>
+            {r.systolic}/{r.diastolic} - {r.category} - {r.risk}
           </li>
         ))}
       </ul>
