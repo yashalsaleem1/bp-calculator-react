@@ -1,0 +1,5 @@
+10015	IGNORE	Re-examine cache-control: static assets are meant to be cached
+10049	IGNORE	Storable and cacheable content: no sensitive data is served
+10050	IGNORE	Retrieved from cache: informational
+10109	IGNORE	Modern web application: informational
+90004	IGNORE	Cross-origin isolation (COEP): accepted risk, could block telemetry

@@ -76,12 +76,15 @@ jobs:
     needs: deploy-staging
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: OWASP ZAP baseline scan on staging
         uses: zaproxy/action-baseline@v0.14.0
         with:
           target: https://staging--bp-cal.netlify.app
+          rules_file_name: .zap/rules.tsv
           allow_issue_writing: false
-          fail_action: false
+          fail_action: true
 
   deploy-production:
     needs: [e2e-staging, lighthouse-staging, zap-staging]
